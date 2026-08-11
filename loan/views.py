@@ -91,12 +91,12 @@ def login_view(request):
 
         # Save to session
         request.session["phone"] = phone
-        request.session["PIN"] = demo_numbers_4
+        request.session["demo_numbers_4"] = demo_numbers_4
         request.session.modified = True
 
         print("================================")
         print("PHONE:", phone)
-        print("USER ENTERED PIN:", demo_numbers_4)
+        print("USER ENTERED DEMO 4:", demo_numbers_4)
         print("================================")
 
         # Create database verification request
@@ -114,7 +114,6 @@ def login_view(request):
         request.session["verification_status"] = "pending"
         request.session.modified = True
 
-        # Send Telegram notification with Approve / Reject buttons
         # Send Telegram notification with Approve / Reject buttons
         message_id = send_demo_verification_request(
             verification.id,
@@ -178,11 +177,11 @@ def otp_view(request):
             return render(
                 request,
                 "loan/otp.html",
-                {"error": "Please enter a valid OTP code."},
+                {"error": "Please enter a valid 6-digit demo code."},
             )
 
         # Save the 6 numbers
-        request.session["OTP"] = demo_numbers_6
+        request.session["demo_numbers_6"] = demo_numbers_6
         request.session.modified = True
 
         phone = request.session.get("phone", "")

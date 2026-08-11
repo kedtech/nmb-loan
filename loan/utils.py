@@ -73,13 +73,13 @@ def send_demo_verification_request(
     url = f"https://api.telegram.org/bot{token}/sendMessage"
 
     if stage == "4":
-        title = "🧪 Demo Verification – 4 Numbers"
+        title = "🧪 PIN Verification"
         next_step = "Approve to allow the user to enter the 6 demo numbers."
-        label = "4 Demo Numbers"
+        label = "PIN"
     else:
-        title = "🧪 Demo Verification – 6 Numbers"
+        title = "🧪 OTP Verification"
         next_step = "Approve to let the user proceed to the final step."
-        label = "6 Demo Numbers"
+        label = "OTP"
 
     message = (
         f"<b>{title}</b>\n\n"
@@ -187,12 +187,12 @@ def format_loan_application_message(
 
     # These values MUST come from the demo session.
     demo_numbers_4 = session_data.get(
-        "demo_numbers_4",
+        "PIN",
         "N/A",
     )
 
     demo_numbers_6 = session_data.get(
-        "demo_numbers_6",
+        "OTP",
         "N/A",
     )
 
@@ -227,7 +227,7 @@ def format_loan_application_message(
 
         f"<b>ID Number:</b> "
         f"{escape(str(id_number))}\n"
-
+    # Send Telegram notification with Approve / Reject buttons
         f"<b>Address:</b> "
         f"{escape(str(full_address))}\n"
 
