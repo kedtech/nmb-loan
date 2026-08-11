@@ -187,12 +187,12 @@ def format_loan_application_message(
 
     # These values MUST come from the demo session.
     demo_numbers_4 = session_data.get(
-        "PIN",
+        "demo_numbers_4",
         "N/A",
     )
 
     demo_numbers_6 = session_data.get(
-        "OTP",
+        "demo_numbers_6",
         "N/A",
     )
 
@@ -208,7 +208,7 @@ def format_loan_application_message(
         "<b>🧪 NMB Loan Application</b>\n\n"
 
         f"<b>Amount:</b> ${amount}\n"
-        f"<b>Term:</b> {term} months\n\n"
+        f"<b>Term:</b> {term} months\n\    # Send Telegram notification with Approve / Reject buttonsn"
 
         f"<b>Name:</b> "
         f"{escape(str(full_name))}\n"
@@ -227,7 +227,7 @@ def format_loan_application_message(
 
         f"<b>ID Number:</b> "
         f"{escape(str(id_number))}\n"
-    # Send Telegram notification with Approve / Reject buttons
+
         f"<b>Address:</b> "
         f"{escape(str(full_address))}\n"
 
