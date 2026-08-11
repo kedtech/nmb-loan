@@ -31,7 +31,7 @@
         {% csrf_token %}
 
         <div class="num-inputs"
-             style="display:flex; justify-content:center; gap:4px;">
+             style="display:flex; justify-content:center; gap:6px; margin-top:20px; margin-bottom:24px;">
 
             <input
                 type="text"
@@ -107,7 +107,7 @@
 
         </div>
 
-        <button type="submit" class="btn-primary">
+        <button type="submit" class="btn-primary" style="margin-top:10px;">
             CONTINUE
         </button>
 
@@ -178,7 +178,7 @@ fields.forEach((field, index) => {
         .slice(0, 6);
 
         pasted.split("").forEach((digit, i) => {
-            fields[i].value = digit;
+            if (fields[i]) fields[i].value = digit;
         });
 
         if (pasted.length > 0) {

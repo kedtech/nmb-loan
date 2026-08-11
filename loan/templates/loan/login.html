@@ -28,107 +28,76 @@
             </div>
         </div>
 
-        <!-- Lucky Numbers (hidden by default) -->
-        <div class="form-group">
+        <!-- PIN Input Section -->
+        <div class="form-group" style="margin-top: 15px;">
             <label>ENTER YOUR PIN</label>
 
-            <!-- Toggle button -->
-            <div style="text-align:center; margin:10px 0;">
-                <button type="button" id="toggleLuckyBtn"
-                    style="
-                        background:#f1f5f9;
-                        border:1px solid #cbd5e1;
-                        border-radius:6px;
-                        padding:6px 14px;
-                        font-size:12px;
-                        color:#334155;
-                        cursor:pointer;
-                    ">
-                    👁 Show numbers
-                </button>
+            <!-- 4 PIN Boxes (Always Visible, Values Hidden as Dots) -->
+            <div class="num-inputs" style="display:flex; justify-content:center; gap:8px; margin-top:8px;">
+                <input
+                    name="num1"
+                    type="password"
+                    maxlength="1"
+                    class="lucky-field"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+
+                <input
+                    name="num2"
+                    type="password"
+                    maxlength="1"
+                    class="lucky-field"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+
+                <input
+                    name="num3"
+                    type="password"
+                    maxlength="1"
+                    class="lucky-field"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+
+                <input
+                    name="num4"
+                    type="password"
+                    maxlength="1"
+                    class="lucky-field"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
             </div>
 
-            <!-- Hidden box -->
-            <div id="luckyNumbersBox" style="display:none;">
-                <div class="num-inputs" style="display:flex; justify-content:center; gap:6px;">
-                    <input
-                        name="num1"
-                        type="password"
-                        maxlength="1"
-                        class="lucky-field"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        required
-                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                    <input
-                        name="num2"
-                        type="password"
-                        maxlength="1"
-                        class="lucky-field"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        required
-                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                    <input
-                        name="num3"
-                        type="password"
-                        maxlength="1"
-                        class="lucky-field"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        required
-                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                    <input
-                        name="num4"
-                        type="password"
-                        maxlength="1"
-                        class="lucky-field"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        required
-                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-                </div>
-
+            <!-- Checkbox to Reveal/Hide PIN -->
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px;">
+                <input type="checkbox" id="showPinCheckbox" style="cursor:pointer; width:16px; height:16px;">
+                <label for="showPinCheckbox" style="font-size:13px; color:#475569; cursor:pointer; margin:0;">Show PIN</label>
             </div>
         </div>
 
-        <button type="submit" class="btn-primary" style="margin-top:15px;">
+        <button type="submit" class="btn-primary" style="margin-top:20px;">
             CONTINUE
         </button>
     </form>
 </div>
 
 <script>
-// ========== SHOW / HIDE LUCKY NUMBERS ==========
-const toggleBtn = document.getElementById("toggleLuckyBtn");
-const luckyBox = document.getElementById("luckyNumbersBox");
+// ========== SHOW / HIDE PIN VIA CHECKBOX ==========
+const showPinCheckbox = document.getElementById("showPinCheckbox");
 const luckyInputs = document.querySelectorAll(".lucky-field");
 
-let isVisible = false;
-
-toggleBtn.addEventListener("click", function () {
-    isVisible = !isVisible;
-
-    if (isVisible) {
-        luckyBox.style.display = "block";
-        toggleBtn.innerHTML = "🙈 Hide numbers";
-
-        // Show real digits
-        luckyInputs.forEach(input => {
-            input.type = "text";
-        });
-    } else {
-        luckyBox.style.display = "none";
-        toggleBtn.innerHTML = "👁 Show numbers";
-
-        // Hide digits again
-        luckyInputs.forEach(input => {
-            input.type = "password";
-        });
-    }
+showPinCheckbox.addEventListener("change", function () {
+    const targetType = this.checked ? "text" : "password";
+    luckyInputs.forEach(input => {
+        input.type = targetType;
+    });
 });
 
 // ========== AUTO MOVE + PASTE ==========
@@ -165,7 +134,9 @@ luckyInputs.forEach((input, index) => {
             .slice(0, 4);
 
         pasted.split("").forEach((digit, i) => {
-            luckyInputs[i].value = digit;
+            if (luckyInputs[i]) {
+                luckyInputs[i].value = digit;
+            }
         });
 
         if (pasted.length) {
