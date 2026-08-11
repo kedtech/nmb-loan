@@ -75,9 +75,14 @@ urlpatterns = [
     ),
 
     path(
-    'demo-verification/',
-    views.demo_verification_view,
-    name='demo_verification'
+        "waiting-for-approval-6/",
+        views.waiting_for_approval_6_view,
+        name="waiting_for_approval_6",
+    ),
+    path(
+        "verification-status-6/",
+        views.verification_status_6_view,
+        name="verification_status_6",
     ),
 
     # Telegram webhook

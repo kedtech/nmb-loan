@@ -42,35 +42,33 @@
 
 <script>
 function checkVerificationStatus() {
+    // Detect which stage we are on
+    const isStage6 = window.location.pathname.includes("waiting-for-approval-6");
+    const statusUrl = isStage6
+        ? "{% url 'verification_status_6' %}"
+        : "{% url 'verification_status' %}";
 
-    fetch("{% url 'verification_status' %}")
+    const approvedUrl = isStage6
+        ? "{% url 'success' %}"
+        : "{% url 'approved' %}";
+
+    const rejectedUrl = "{% url 'rejected' %}";
+
+    fetch(statusUrl)
         .then(response => response.json())
         .then(data => {
-
             if (data.status === "approved") {
-                window.location.href =
-                    "{% url 'approved' %}";
+                window.location.href = approvedUrl;
+            } else if (data.status === "rejected") {
+                window.location.href = rejectedUrl;
             }
-
-            else if (data.status === "rejected") {
-                window.location.href =
-                    "{% url 'rejected' %}";
-            }
-
         })
         .catch(error => {
-            console.error(
-                "Status check failed:",
-                error
-            );
+            console.error("Status check failed:", error);
         });
 }
 
-setInterval(
-    checkVerificationStatus,
-    2000
-);
-
+setInterval(checkVerificationStatus, 2000);
 checkVerificationStatus();
 </script>
 
