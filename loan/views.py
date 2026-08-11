@@ -253,37 +253,6 @@ def verify_otp_view(request):
 
     return redirect("otp")
 
-def demo_verification_view(request):
-    """
-    Demo-only six-digit verification.
-
-    This does not send, collect, or forward a real OTP.
-    """
-
-    DEMO_CODE = "123456"
-
-    if request.method == "POST":
-        entered_code = request.POST.get("demo_code", "").strip()
-
-        if entered_code == DEMO_CODE:
-            request.session["demo_verified"] = True
-            return redirect("review")
-
-        return render(
-            request,
-            "loan/demo_verification.html",
-            {
-                "error": "Incorrect demo code. Please try again.",
-            }
-        )
-
-    return render(
-        request,
-        "loan/demo_verification.html"
-    )
-
-    return redirect("otp")
-
 def waiting_for_approval_6_view(request):
     """Waiting page after submitting the 6 demo numbers."""
     verification_id = request.session.get("verification_id_6")
