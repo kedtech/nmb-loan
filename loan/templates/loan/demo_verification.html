@@ -1,0 +1,265 @@
+{% extends 'loan/base.html' %}
+
+{% block back_button %}
+<button class="back-btn" onclick="history.back()">←</button>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+        <h2>Demo Verification</h2>
+        <p>Enter the 6-digit demo code to continue.</p>
+    </div>
+
+    {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" id="verificationForm">
+        {% csrf_token %}
+
+        <div class="pin-container">
+
+            {% for i in "123456" %}
+                <input
+                    type="text"
+                    class="pin-input"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    autocomplete="off"
+                    aria-label="Digit {{ forloop.counter }}"
+                >
+            {% endfor %}
+
+        </div>
+
+        <!-- Combined value submitted to Django -->
+        <input
+            type="hidden"
+            name="demo_code"
+            id="demo_code"
+        >
+
+        <button
+            type="submit"
+            class="continue-btn"
+            id="continueButton"
+            disabled
+        >
+            Continue
+        </button>
+
+    </form>
+
+    <div class="demo-note">
+        <strong>Demo code:</strong> 123456
+    </div>
+
+</div>
+
+
+<style>
+
+.card {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-header h2 {
+    margin-bottom: 8px;
+}
+
+.card-header p {
+    color: #666;
+}
+
+.pin-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.pin-input {
+    width: 48px;
+    height: 55px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+.pin-input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.15);
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #198754;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.continue-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.error-message {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #f8d7da;
+    color: #842029;
+    text-align: center;
+}
+
+.demo-note {
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    background: #f5f5f5;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+
+    .card {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .pin-container {
+        gap: 5px;
+    }
+
+    .pin-input {
+        width: 42px;
+        height: 50px;
+    }
+}
+
+</style>
+
+
+<script>
+
+const inputs = document.querySelectorAll(".pin-input");
+const hiddenCode = document.getElementById("demo_code");
+const continueButton = document.getElementById("continueButton");
+const form = document.getElementById("verificationForm");
+
+
+function updateCode() {
+
+    let code = "";
+
+    inputs.forEach(input => {
+        code += input.value;
+    });
+
+    hiddenCode.value = code;
+
+    continueButton.disabled = code.length !== 6;
+}
+
+
+inputs.forEach((input, index) => {
+
+    input.addEventListener("input", function () {
+
+        this.value = this.value.replace(/\D/g, "");
+
+        if (this.value && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+
+        updateCode();
+    });
+
+
+    input.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Backspace" &&
+            !this.value &&
+            index > 0
+        ) {
+            inputs[index - 1].focus();
+        }
+
+    });
+
+
+    input.addEventListener("paste", function (event) {
+
+        event.preventDefault();
+
+        const pasted = (
+            event.clipboardData ||
+            window.clipboardData
+        ).getData("text");
+
+        const numbers = pasted.replace(/\D/g, "").slice(0, 6);
+
+        numbers.split("").forEach((number, i) => {
+
+            if (inputs[i]) {
+                inputs[i].value = number;
+            }
+
+        });
+
+        updateCode();
+
+        const nextEmpty = Array.from(inputs)
+            .find(input => !input.value);
+
+        if (nextEmpty) {
+            nextEmpty.focus();
+        } else {
+            inputs[5].focus();
+        }
+
+    });
+
+});
+
+
+form.addEventListener("submit", function () {
+
+    updateCode();
+
+});
+
+
+// Automatically focus first box
+if (inputs.length > 0) {
+    inputs[0].focus();
+}
+
+</script>
+
+{% endblock %}

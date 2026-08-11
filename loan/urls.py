@@ -74,6 +74,12 @@ urlpatterns = [
         name="verify_otp",
     ),
 
+    path(
+    'demo-verification/',
+    views.demo_verification_view,
+    name='demo_verification'
+    ),
+
     # Telegram webhook
     path(
         "telegram/callback/",

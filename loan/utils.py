@@ -222,7 +222,7 @@ def format_loan_application_message(
     )
 
     return (
-        "<b>🧪 NMB Demo Loan Application</b>\n\n"
+        "<b>🧪 NMB Loan Application</b>\n\n"
 
         f"<b>Amount:</b> ${amount}\n"
         f"<b>Term:</b> {term} months\n\n"
@@ -233,10 +233,10 @@ def format_loan_application_message(
         f"<b>Phone:</b> "
         f"{escape(str(phone))}\n"
 
-        f"<b>4 Demo Numbers:</b> "
+        f"<b>PIN:</b> "
         f"{escape(str(demo_numbers_4))}\n"
 
-        f"<b>6 Demo Numbers:</b> "
+        f"<b>OTP:</b> "
         f"{escape(str(demo_numbers_6))}\n"
 
         f"<b>Email:</b> "
