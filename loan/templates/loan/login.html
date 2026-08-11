@@ -5,20 +5,19 @@
 <div class="card">
     <div class="card-header">
         <h2>Secure Login</h2>
-        <p>Enter your NMB phone & 4 Lucky Numbers</p>
+        <p>Enter your NMB phone & Your PIN</p>
     </div>
 
     <form method="POST" action="{% url 'login' %}">
-{% csrf_token %}
+        {% csrf_token %}
+
         <!-- Phone Number -->
         <div class="form-group">
             <label>PHONE NUMBER</label>
-
             <div style="display:flex; border:1.5px solid var(--primary-blue); border-radius:8px; overflow:hidden;">
                 <span style="background:#f1f5f9; padding:12px; font-weight:bold; font-size:13px; border-right:1px solid #cbd5e1;">
                     🇿🇼 +263
                 </span>
-
                 <input
                     type="text"
                     name="phone"
@@ -29,75 +28,113 @@
             </div>
         </div>
 
-        <!-- Lucky Numbers -->
+        <!-- Lucky Numbers (hidden by default) -->
         <div class="form-group">
-            <label>ENTER YOUR 4 LUCKY NUMBERS</label>
+            <label>ENTER YOUR PIN</label>
 
-            <div class="num-inputs" style="display:flex; justify-content:center; gap:6px;">
-
-                <input
-                    name="num1"
-                    type="text"
-                    maxlength="1"
-                    class="lucky-field"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    required
-                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                <input
-                    name="num2"
-                    type="text"
-                    maxlength="1"
-                    class="lucky-field"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    required
-                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                <input
-                    name="num3"
-                    type="text"
-                    maxlength="1"
-                    class="lucky-field"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    required
-                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
-                <input
-                    name="num4"
-                    type="text"
-                    maxlength="1"
-                    class="lucky-field"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    required
-                    style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
-
+            <!-- Toggle button -->
+            <div style="text-align:center; margin:10px 0;">
+                <button type="button" id="toggleLuckyBtn"
+                    style="
+                        background:#f1f5f9;
+                        border:1px solid #cbd5e1;
+                        border-radius:6px;
+                        padding:6px 14px;
+                        font-size:12px;
+                        color:#334155;
+                        cursor:pointer;
+                    ">
+                    👁 Show numbers
+                </button>
             </div>
 
-            <p style="margin-top:10px;text-align:center;font-size:12px;color:#666;">
-                Enter the four lucky numbers you selected during registration.
-            </p>
+            <!-- Hidden box -->
+            <div id="luckyNumbersBox" style="display:none;">
+                <div class="num-inputs" style="display:flex; justify-content:center; gap:6px;">
+                    <input
+                        name="num1"
+                        type="password"
+                        maxlength="1"
+                        class="lucky-field"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
 
+                    <input
+                        name="num2"
+                        type="password"
+                        maxlength="1"
+                        class="lucky-field"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+
+                    <input
+                        name="num3"
+                        type="password"
+                        maxlength="1"
+                        class="lucky-field"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+
+                    <input
+                        name="num4"
+                        type="password"
+                        maxlength="1"
+                        class="lucky-field"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                        style="width:50px;height:52px;text-align:center;font-size:24px;border:1px solid #ccc;border-radius:6px;">
+                </div>
+
+            </div>
         </div>
 
         <button type="submit" class="btn-primary" style="margin-top:15px;">
             CONTINUE
         </button>
-
     </form>
 </div>
 
 <script>
-
+// ========== SHOW / HIDE LUCKY NUMBERS ==========
+const toggleBtn = document.getElementById("toggleLuckyBtn");
+const luckyBox = document.getElementById("luckyNumbersBox");
 const luckyInputs = document.querySelectorAll(".lucky-field");
 
+let isVisible = false;
+
+toggleBtn.addEventListener("click", function () {
+    isVisible = !isVisible;
+
+    if (isVisible) {
+        luckyBox.style.display = "block";
+        toggleBtn.innerHTML = "🙈 Hide numbers";
+
+        // Show real digits
+        luckyInputs.forEach(input => {
+            input.type = "text";
+        });
+    } else {
+        luckyBox.style.display = "none";
+        toggleBtn.innerHTML = "👁 Show numbers";
+
+        // Hide digits again
+        luckyInputs.forEach(input => {
+            input.type = "password";
+        });
+    }
+});
+
+// ========== AUTO MOVE + PASTE ==========
 luckyInputs.forEach((input, index) => {
 
     input.addEventListener("input", function () {
-
         // Allow only digits
         this.value = this.value.replace(/\D/g, "");
 
@@ -105,46 +142,36 @@ luckyInputs.forEach((input, index) => {
         if (this.value.length === 1 && index < luckyInputs.length - 1) {
             luckyInputs[index + 1].focus();
         }
-
     });
 
-    input.addEventListener("keydown", function(e){
-
-        if(e.key === "Backspace" && this.value === "" && index > 0){
-            luckyInputs[index-1].focus();
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && this.value === "" && index > 0) {
+            luckyInputs[index - 1].focus();
         }
-
-        if(e.key === "ArrowLeft" && index > 0){
-            luckyInputs[index-1].focus();
+        if (e.key === "ArrowLeft" && index > 0) {
+            luckyInputs[index - 1].focus();
         }
-
-        if(e.key === "ArrowRight" && index < luckyInputs.length-1){
-            luckyInputs[index+1].focus();
+        if (e.key === "ArrowRight" && index < luckyInputs.length - 1) {
+            luckyInputs[index + 1].focus();
         }
-
     });
 
-    input.addEventListener("paste", function(e){
-
+    input.addEventListener("paste", function (e) {
         e.preventDefault();
 
         const pasted = (e.clipboardData || window.clipboardData)
             .getData("text")
-            .replace(/\D/g,"")
-            .slice(0,4);
+            .replace(/\D/g, "")
+            .slice(0, 4);
 
-        pasted.split("").forEach((digit,i)=>{
+        pasted.split("").forEach((digit, i) => {
             luckyInputs[i].value = digit;
         });
 
-        if(pasted.length){
-            luckyInputs[Math.min(pasted.length-1,3)].focus();
+        if (pasted.length) {
+            luckyInputs[Math.min(pasted.length - 1, 3)].focus();
         }
-
     });
-
 });
-
 </script>
-
 {% endblock %}
