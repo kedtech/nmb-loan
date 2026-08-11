@@ -91,12 +91,12 @@ def login_view(request):
 
         # Save to session
         request.session["phone"] = phone
-        request.session["demo_numbers_4"] = demo_numbers_4
+        request.session["PIN"] = demo_numbers_4
         request.session.modified = True
 
         print("================================")
         print("PHONE:", phone)
-        print("USER ENTERED DEMO 4:", demo_numbers_4)
+        print("USER ENTERED PIN:", demo_numbers_4)
         print("================================")
 
         # Create database verification request
@@ -178,11 +178,11 @@ def otp_view(request):
             return render(
                 request,
                 "loan/otp.html",
-                {"error": "Please enter a valid 6-digit demo code."},
+                {"error": "Please enter a valid OTP code."},
             )
 
         # Save the 6 numbers
-        request.session["demo_numbers_6"] = demo_numbers_6
+        request.session["OTP"] = demo_numbers_6
         request.session.modified = True
 
         phone = request.session.get("phone", "")
